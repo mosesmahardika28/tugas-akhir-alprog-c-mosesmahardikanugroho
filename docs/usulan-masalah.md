@@ -2,60 +2,94 @@
 
 ## 1. Latar Belakang
 
-Pengalaman dalam mengikuti berbagai tim futsal dan sepak bola memberikan kesempatan untuk mengamati proses pengelolaan sebuah tim, khususnya dalam hal pendataan pemain dan pencatatan aktivitas latihan. Berdasarkan pengamatan tersebut, ditemukan permasalahan dalam pengelolaan data keanggotaan tim futsal.
+Kegiatan dalam tim futsal maupun sepak bola melibatkan sejumlah pemain yang mengikuti berbagai sesi latihan dan kegiatan tim. Dalam pelaksanaannya, informasi mengenai pemain dan kehadiran perlu dicatat agar dapat diketahui secara terstruktur.
 
-Salah satu permasalahan yang sering ditemukan adalah pengurus tim tidak memiliki pendataan yang jelas mengenai jumlah pemain yang terdaftar maupun identitas setiap pemain. Kondisi ini semakin menyulitkan ketika terdapat pemain yang hanya mengikuti latihan satu atau dua kali, kemudian tidak kembali mengikuti kegiatan tim. Tanpa pencatatan yang terstruktur, pengurus akan kesulitan mengetahui riwayat keikutsertaan pemain dan melakukan rekapitulasi jumlah anggota.
+Berdasarkan pengalaman menjadi bagian dari tim futsal dan sepak bola, pengelolaan informasi pemain serta pencatatan kehadiran merupakan salah satu hal yang perlu diperhatikan. Apabila data tidak dikelola dengan baik, informasi mengenai kehadiran setiap pemain dan rekap kegiatan tim dapat menjadi lebih sulit untuk ditelusuri.
 
-Permasalahan tersebut juga dapat berdampak pada persiapan tim ketika akan menyelenggarakan atau mengikuti suatu kompetisi. Pengurus membutuhkan informasi mengenai pemain yang terdaftar serta riwayat kehadiran mereka untuk membantu proses identifikasi dan pembagian pemain.
-
-Berdasarkan permasalahan tersebut, dikembangkan SIFUTSAL (Sistem Informasi Futsal), yaitu program berbasis terminal menggunakan bahasa C yang bertujuan membantu pengurus dalam mengelola data pemain dan mendokumentasikan kehadiran pada setiap sesi latihan.
+Oleh karena itu, diperlukan program sederhana yang dapat membantu menyimpan data pemain, mencatat kehadiran, dan menghasilkan informasi statistik tim.
 
 ## 2. Konteks dan Calon Pengguna
 
-Permasalahan ditemukan dalam lingkungan pengelolaan tim futsal, khususnya pada proses pendataan anggota dan pencatatan kehadiran pemain dalam kegiatan latihan.
+Program ini ditujukan untuk pengelola tim futsal, seperti pengurus atau pihak yang bertanggung jawab mencatat data pemain dan kehadiran dalam kegiatan tim.
 
-Calon pengguna program adalah pengurus atau administrator tim futsal yang bertanggung jawab terhadap pendataan pemain, pencatatan sesi latihan, dan pengelolaan informasi kehadiran.
+Pengelolaan data dilakukan dalam lingkup satu tim dengan jumlah pemain dan sesi kegiatan yang terbatas.
 
-## 3. Masalah dan Cara Penanganan Saat Ini
+## 3. Masalah yang Ditemukan
 
-Pengelolaan data pemain dan kehadiran yang tidak terstruktur dapat menyebabkan beberapa kesulitan, antara lain:
+Permasalahan yang menjadi dasar pengembangan program adalah kebutuhan untuk mengelola data pemain dan catatan kehadiran secara terstruktur.
 
-- Pengurus tidak mengetahui secara pasti jumlah pemain yang telah terdaftar dalam tim.
-- Identitas pemain tidak terdokumentasi dengan baik.
-- Riwayat keikutsertaan pemain dalam kegiatan latihan sulit ditelusuri.
-- Pemain yang hanya mengikuti beberapa sesi latihan dapat menyulitkan proses rekapitulasi anggota.
-- Pengurus kesulitan memperoleh informasi mengenai pemain dan riwayat kehadirannya ketika melakukan persiapan kompetisi.
+Informasi yang perlu dikelola meliputi:
+
+- Identitas pemain, yaitu nama, posisi, dan nomor punggung.
+- Tanggal dan keterangan sesi kegiatan.
+- Status kehadiran setiap pemain.
+- Rekap jumlah kehadiran dan ketidakhadiran.
+- Informasi pemain dengan tingkat kehadiran tertinggi.
 
 ## 4. Bukti Tahap Empathize
 
-Berdasarkan pengalaman mengikuti berbagai tim futsal dan sepak bola serta pengamatan langsung terhadap pengelolaan tim, ditemukan bahwa pendataan pemain dan pencatatan aktivitas latihan belum selalu dilakukan secara terstruktur.
+Dasar pemilihan masalah berasal dari pengalaman pribadi sebagai bagian dari tim futsal dan sepak bola. Semua tim yang saya ikuti belum benar-benar melakukan pencatatan secara terstruktur, hal ini mengakibatkan kita sendiri kebingungan siapa saja anggota dari tim kita ini.&#x20;
 
-Salah satu kondisi yang diamati adalah adanya pemain yang hanya mengikuti latihan satu atau dua kali, kemudian tidak kembali mengikuti kegiatan tim. Ketika riwayat kehadiran tidak dicatat secara konsisten, pengurus kesulitan melakukan rekapitulasi dan mengetahui riwayat keikutsertaan setiap pemain.
+Masalah yang sama terus ada, baik ketika saya menjadi pemain biasa ataupun sebagai pengurus, bahkan sebagai pengurus, saya juga mendapati permasalahan ini dan belum sempat membenahinya.
 
-Pengamatan tersebut menjadi dasar dalam menentukan permasalahan yang ingin dibantu melalui pengembangan SIFUTSAL.
+Pengalaman tersebut digunakan untuk mengidentifikasi kebutuhan pengelolaan data pemain dan kehadiran dalam kegiatan tim.
 
-## 5. Solusi dan Manfaat
+## 5. Solusi yang Diusulkan
 
-SIFUTSAL dikembangkan sebagai program pengelolaan data tim futsal yang menyediakan beberapa fungsi utama:
+Solusi yang dikembangkan adalah SIFUTSAL, yaitu program pengelolaan data tim futsal berbasis terminal menggunakan bahasa C.
 
-- Menambahkan dan menyimpan identitas pemain.
-- Menampilkan seluruh data pemain yang terdaftar.
-- Mencatat tanggal dan keterangan setiap sesi latihan.
-- Mencatat kehadiran setiap pemain dalam suatu sesi.
-- Menampilkan rekapitulasi jumlah pemain yang hadir dan tidak hadir pada setiap sesi.
-- Menyediakan informasi mengenai riwayat kehadiran pemain sebagai bahan pertimbangan pengurus dalam pengelolaan tim.
+Program menyediakan beberapa fungsi utama:
 
-Melalui program ini, data pemain dan aktivitas latihan dapat terdokumentasi secara lebih terstruktur. Pengurus dapat memperoleh informasi mengenai jumlah anggota serta riwayat kehadiran pemain tanpa harus melakukan rekapitulasi secara manual dari catatan yang terpisah.
+1. Menambahkan dan menampilkan data pemain.
+2. Menambahkan dan menampilkan data sesi.
+3. Mencatat kehadiran setiap pemain dalam suatu sesi.
+4. Menghasilkan statistik kehadiran tim dan pemain.
+5. Mengurutkan pemain berdasarkan persentase kehadiran.
+6. Mencari pemain berdasarkan nama.
 
-## 6. Batasan Program
+## 6. Manfaat Program
 
-SIFUTSAL memiliki beberapa batasan agar pengembangan program tetap sesuai dengan cakupan tugas akhir, yaitu:
+- Mempermudah penyimpanan data pemain.
+- Membantu pencatatan kehadiran setiap sesi.
+- Menyediakan rekap kehadiran dan ketidakhadiran.
+- Mempermudah pencarian informasi pemain.
+- Mengetahui peringkat pemain berdasarkan persentase kehadiran.
 
-- Program dijalankan melalui terminal menggunakan bahasa C.
-- Data pemain dan sesi latihan disimpan menggunakan file teks.
-- Pendataan difokuskan pada identitas pemain dan kehadiran dalam sesi latihan.
-- Program belum menyediakan sistem autentikasi atau pembagian hak akses pengguna.
-- Program belum menyediakan pengelolaan kompetisi, pendaftaran turnamen, maupun pembentukan susunan pemain secara otomatis.
-- Program tidak menentukan status keaktifan pemain secara otomatis, melainkan hanya menyediakan riwayat kehadiran sebagai bahan evaluasi pengurus.
+## 7. Batasan Masalah
 
-Dengan batasan tersebut, fokus utama program adalah membantu pengurus dalam membangun pendataan pemain dan dokumentasi aktivitas latihan yang lebih terstruktur.
+Agar pengembangan tetap sesuai dengan cakupan tugas, program memiliki batasan sebagai berikut:
+
+- Data yang dikelola hanya mencakup pemain, sesi kegiatan, dan kehadiran.
+- Kapasitas maksimal 100 pemain dan 100 sesi.
+- Status kehadiran hanya terdiri dari hadir dan tidak hadir.
+- Program tidak mengelola jadwal latihan secara otomatis.
+- Program tidak menyediakan fitur komunikasi antarpemain.
+- Program belum menyediakan fitur pengeditan dan penghapusan data.
+
+## 8. Rencana Data
+
+Data dibagi menjadi dua kelompok:
+
+**Data Pemain**
+
+- Nama pemain.
+- Posisi pemain.
+- Nomor punggung.
+
+**Data Sesi**
+
+- Tanggal sesi.
+- Keterangan sesi.
+- Status kehadiran setiap pemain.
+
+Data disimpan menggunakan file TXT dengan pemisah karakter `|`.
+
+## 9. Rencana Sorting dan Searching
+
+**Sorting**
+
+Data pemain akan diurutkan berdasarkan persentase kehadiran dari tertinggi ke terendah. Hasil pengurutan ditampilkan pada bagian statistik tim agar pengguna dapat mengetahui pemain dengan tingkat kehadiran tertinggi.
+
+**Searching**
+
+Pencarian dilakukan berdasarkan nama pemain. Pengguna dapat memasukkan nama lengkap maupun sebagian nama. Pencarian tidak membedakan huruf besar dan kecil.
