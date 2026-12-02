@@ -185,14 +185,6 @@ Proses pengurutan dilakukan dengan membandingkan dua persentase kehadiran yang b
 
 Pengurutan dilakukan secara **menurun (descending)** sehingga pemain dengan tingkat kehadiran tertinggi berada pada posisi teratas.
 
-Kompleksitas waktu Bubble Sort adalah:
-
-```text
-O(n²)
-```
-
-Kompleksitas tersebut masih sesuai dengan kapasitas maksimum program, yaitu 100 pemain.
-
 ---
 
 ## 7. Pemilihan Algoritma Searching
