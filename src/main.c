@@ -516,5 +516,3 @@ int main(){
 
     return 0;
 }
-
-//Statistik Tim (Sorting Berdasarkan Kehadiran Terbanyak)
