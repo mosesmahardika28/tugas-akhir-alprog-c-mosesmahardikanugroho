@@ -2,7 +2,7 @@
 
 struct Pemain{
     char nama[50];
-    char posisi[7];
+    char posisi[8];
     int nomorPunggung;
 };
 
@@ -90,7 +90,6 @@ void bukaDataSesi(){
         j = 0;
         k = 0;
 
-        // Membaca tanggal
         while(baris[i] != '|' && baris[i] != '\0' && baris[i] != '\n'){
             sesi[jumlahSesi].tanggal[j] = baris[i];
             j++;
@@ -100,7 +99,6 @@ void bukaDataSesi(){
         sesi[jumlahSesi].tanggal[j] = '\0';
         i++;
 
-        // Membaca keterangan
         j = 0;
 
         while(baris[i] != '|' && baris[i] != '\0' && baris[i] != '\n'){
@@ -111,8 +109,7 @@ void bukaDataSesi(){
 
         sesi[jumlahSesi].keterangan[j] = '\0';
         i++;
-
-        // Membaca data kehadiran
+        
         while(baris[i] != '\0' && baris[i] != '\n' && k < 100){
             if(baris[i] == '0' || baris[i] == '1'){
                 sesi[jumlahSesi].kehadiran[k] = baris[i] - '0';
@@ -138,14 +135,14 @@ void lihatSemuaPemain(){
     }
 
     printf("\n");
-    printf("=========================================================\n");
-    printf("                    DAFTAR PEMAIN                     \n");
-    printf("=========================================================\n");
+    printf("==============================================================\n");
+    printf("                        DAFTAR PEMAIN                     \n");
+    printf("==============================================================\n");
 
     printf("%-5s %-25s %-15s %-10s\n",
            "No.", "Nama", "Posisi", "Nomor Punggung");
 
-    printf("---------------------------------------------------------\n");
+    printf("--------------------------------------------------------------\n");
 
     for(i = 0; i < jumlahPemain; i++){
         printf("%-5d %-25.25s %-15.15s %-10d\n",
@@ -155,7 +152,7 @@ void lihatSemuaPemain(){
                pemain[i].nomorPunggung);
     }
 
-    printf("=========================================================\n");
+    printf("==============================================================\n");
     printf("Total pemain: %d\n", jumlahPemain);
 }
 
@@ -174,7 +171,7 @@ void tambahPemain(){
     printf("========================================\n");
 
     inputTeks(pemain[jumlahPemain].nama, 50, "Nama pemain    : ");
-    inputTeks(pemain[jumlahPemain].posisi, 7, "Posisi pemain  : ");
+    inputTeks(pemain[jumlahPemain].posisi, 8, "Posisi pemain  : ");
 
     nomor = inputAngka(1, 99, "Nomor punggung : ");
 
@@ -204,16 +201,16 @@ void lihatSemuaSesi(){
     }
 
     printf("\n");
-    printf("=========================================================\n");
+    printf("==============================================================\n");
     printf("                      DAFTAR SESI                       \n");
-    printf("=========================================================\n");
+    printf("==============================================================\n");
 
     for(i = 0; i < jumlahSesi; i++){
         hadir = 0;
         tidakHadir = 0;
 
         printf("\nSesi ke-%d\n", i + 1);
-        printf("---------------------------------------------------------\n");
+        printf("--------------------------------------------------------------\n");
         printf("Tanggal     : %s\n", sesi[i].tanggal);
         printf("Keterangan  : %s\n", sesi[i].keterangan);
 
@@ -221,7 +218,7 @@ void lihatSemuaSesi(){
         printf("%-5s %-25s %-15s\n",
                "No.", "Nama Pemain", "Kehadiran");
 
-        printf("---------------------------------------------------------\n");
+        printf("--------------------------------------------------------------\n");
 
         for(j = 0; j < sesi[i].jumlahPemain; j++){
             if(sesi[i].kehadiran[j] == 1){
@@ -237,12 +234,12 @@ void lihatSemuaSesi(){
             }
         }
 
-        printf("---------------------------------------------------------\n");
+        printf("--------------------------------------------------------------\n");
         printf("Total pemain : %d\n", sesi[i].jumlahPemain);
         printf("Hadir        : %d\n", hadir);
         printf("Tidak hadir  : %d\n", tidakHadir);
 
-        printf("=========================================================\n");
+        printf("==============================================================\n");
     }
 
     printf("\nTotal sesi: %d\n\n", jumlahSesi);
@@ -346,12 +343,11 @@ void statistikTim(){
         if(jumlahSesi > 0){
             persentase[i] =
                 (float)totalHadir[i] / jumlahSesi * 100;
-        }else{	
+        }else{
             persentase[i] = 0;
         }
     }
-
-    // Sorting berdasarkan persentase kehadiran
+    
     for(i = 0; i < jumlahPemain - 1; i++){
         for(j = 0; j < jumlahPemain - i - 1; j++){
             if(persentase[indeks[j]] <
@@ -375,14 +371,14 @@ void statistikTim(){
     printf("Total Ketidakhadiran  : %d\n", totalKetidakhadiran);
     printf("Persentase Kehadiran  : %.2f%%\n", persentaseKehadiran);
 
-    printf("=========================================================\n");
+    printf("==============================================================\n");
     printf("              PERINGKAT KEHADIRAN PEMAIN                 \n");
-    printf("=========================================================\n");
+    printf("==============================================================\n");
 
     printf("%-5s %-25s %-12s %-15s\n",
            "No.", "Nama", "Kehadiran", "Persentase");
 
-    printf("---------------------------------------------------------\n");
+    printf("---------------------------------------------------------------\n");
 
     for(i = 0; i < jumlahPemain; i++){
         j = indeks[i];
@@ -394,11 +390,75 @@ void statistikTim(){
                persentase[j]);
     }
 
-    printf("=========================================================\n\n");
+    printf("==============================================================\n\n");
 }
 
 void cariPemain(){
-    printf("Cari pemain\n");
+    char kataKunci[50];
+    int i, j, k;
+    int cocok;
+    int jumlahDitemukan = 0;
+
+    if(jumlahPemain == 0){
+        printf("\nBelum ada data pemain.\n\n");
+        return;
+    }
+
+    printf("\n");
+    printf("========================================\n");
+    printf("               CARI PEMAIN              \n");
+    printf("========================================\n");
+
+    inputTeks(kataKunci, 50, "Masukkan nama pemain : ");
+
+    for(i = 0; kataKunci[i] != '\0'; i++){
+        if(kataKunci[i] >= 'A' && kataKunci[i] <= 'Z'){
+            kataKunci[i] += 32;
+        }
+    }
+
+    for(i = 0; i < jumlahPemain; i++){
+        for(j = 0; pemain[i].nama[j] != '\0'; j++){
+            cocok = 1;
+
+            for(k = 0; kataKunci[k] != '\0'; k++){
+                if(pemain[i].nama[j + k] == '\0'){
+                    cocok = 0;
+                    break;
+                }
+
+                char karakter = pemain[i].nama[j + k];
+
+                if(karakter >= 'A' && karakter <= 'Z'){
+                    karakter += 32;
+                }
+
+                if(karakter != kataKunci[k]){
+                    cocok = 0;
+                    break;
+                }
+            }
+
+            if(cocok){
+                printf("%-5d %-25s %-10s %-5d\n",
+                       jumlahDitemukan + 1,
+                       pemain[i].nama,
+                       pemain[i].posisi,
+                       pemain[i].nomorPunggung);
+
+                jumlahDitemukan++;
+                break;
+            }
+        }
+    }
+
+    if(jumlahDitemukan == 0){
+        printf("\nTidak ditemukan pemain dengan nama tersebut.\n");
+    }else{
+        printf("\nDitemukan %d pemain.\n", jumlahDitemukan);
+    }
+
+    printf("\n");
 }
 
 void tampilanHome(){
@@ -486,7 +546,7 @@ int main(){
         switch(pilihanMenu){
             case 1:
                 lihatSemuaPemain();
-                b	reak;
+                break;
 
             case 2:
                 lihatSemuaSesi();
