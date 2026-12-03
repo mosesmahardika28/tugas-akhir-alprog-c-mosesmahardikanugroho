@@ -173,11 +173,11 @@ Tahap pengembangan program dilakukan secara bertahap sebagai berikut:
 
 1. Membuat struktur data pemain dan sesi menggunakan struct.
 2. Membuat menu utama dan navigasi program.
-3. 10. Menambahkan validasi input angka.
+3. Menambahkan validasi input angka.
 4. Mengimplementasikan penyimpanan dan pembacaan data menggunakan file eksternal.
 5. Mengimplementasikan fitur tambah dan lihat data pemain.
 6. Mengimplementasikan fitur tambah dan lihat sesi futsal.
-7. 10. Menambahkan validasi input teks.
+7. Menambahkan validasi input teks.
 8. Mengimplementasikan pencatatan kehadiran pemain pada setiap sesi.
 9. Mengimplementasikan statistik kehadiran dan peringkat pemain.
 10. Mengimplementasikan fitur pencarian pemain berdasarkan nama.
