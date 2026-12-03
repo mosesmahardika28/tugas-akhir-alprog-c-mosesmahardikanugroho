@@ -236,8 +236,6 @@ flowchart TD
     T -->|Tidak| D
 ```
 
-TAMPILAN ESTETIK MENYUSUL
-
 ## 11. Kendala dan Upaya Perbaikan
 
 Salah satu kendala dalam pengembangan adalah pengelolaan input dari pengguna, khususnya ketika program menerima input angka dan teks secara berurutan.
