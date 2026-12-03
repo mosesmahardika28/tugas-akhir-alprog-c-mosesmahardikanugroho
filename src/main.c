@@ -29,6 +29,11 @@ void bukaDataPemain(){
 
     jumlahPemain = 0;
 
+    if(file == NULL){
+        printf("Gagal membuka file data pemain.\n");
+        return;
+    }
+
     while(fgets(baris, sizeof(baris), file)){
         if(jumlahPemain >= 100){
             break;
@@ -48,9 +53,14 @@ void bukaDataPemain(){
         pemain[jumlahPemain].nama[j] = '\0';
         i++;
 
-        while(baris[i] != '|' && baris[i] != '\0' && baris[i] != '\n'){
-            pemain[jumlahPemain].posisi[k] = baris[i];
-            k++;
+        while(baris[i] != '\0' &&
+            baris[i] != '\n' &&
+            k < jumlahPemain){
+            if(baris[i] == '0' || baris[i] == '1'){
+                sesi[jumlahSesi].kehadiran[k] = baris[i] - '0';
+                k++;
+            }
+
             i++;
         }
 
@@ -78,6 +88,7 @@ void bukaDataSesi(){
     jumlahSesi = 0;
 
     if(file == NULL){
+        printf("Gagal membuka file data sesi.\n");
         return;
     }
 
@@ -109,7 +120,7 @@ void bukaDataSesi(){
 
         sesi[jumlahSesi].keterangan[j] = '\0';
         i++;
-        
+
         while(baris[i] != '\0' && baris[i] != '\n' && k < 100){
             if(baris[i] == '0' || baris[i] == '1'){
                 sesi[jumlahSesi].kehadiran[k] = baris[i] - '0';
@@ -178,6 +189,10 @@ void tambahPemain(){
     pemain[jumlahPemain].nomorPunggung = nomor;
 
     file = fopen("../data/dataPemain.txt", "a");
+    if(file == NULL){
+        printf("\nGagal membuka file data pemain.\n\n");
+        return;
+    }
 
     fprintf(file, "%s|%s|%d\n",
             pemain[jumlahPemain].nama,
@@ -193,7 +208,7 @@ void tambahPemain(){
 
 void lihatSemuaSesi(){
     int i, j;
-    int hadir, tidakHadir;
+    int hadir, tidakHadir;  
 
     if(jumlahSesi == 0){
         printf("\nBelum ada data sesi.\n\n");
@@ -283,6 +298,10 @@ void tambahSesi(){
     sesi[jumlahSesi].jumlahPemain = jumlahPemain;
 
     file = fopen("../data/dataSesi.txt", "a");
+    if(file == NULL){
+        printf("\nGagal membuka file data sesi.\n\n");
+        return;
+    }
 
     fprintf(file, "%s|%s",
             sesi[jumlahSesi].tanggal,
@@ -347,13 +366,14 @@ void statistikTim(){
             persentase[i] = 0;
         }
     }
-    
+
     for(i = 0; i < jumlahPemain - 1; i++){
         for(j = 0; j < jumlahPemain - i - 1; j++){
             if(persentase[indeks[j]] <
                persentase[indeks[j + 1]]){
 
                 sementara = indeks[j];
+                
                 indeks[j] = indeks[j + 1];
                 indeks[j + 1] = sementara;
             }
