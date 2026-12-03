@@ -1,50 +1,66 @@
-# Laporan Akhir Proyek SIFUTSAL
+# Laporan Akhir Proyek
 
-## 1. Analisis Masalah
+## SiFutsal: Sistem Manajemen Kehadiran dan Statistik Pemain Futsal
 
-Kegiatan tim futsal melibatkan pengelolaan data pemain dan pencatatan kehadiran pada setiap sesi latihan maupun kegiatan tim. Informasi tersebut diperlukan untuk mengetahui jumlah pemain yang hadir, jumlah pemain yang tidak hadir, serta tingkat kehadiran setiap pemain selama periode tertentu.
+### Analisis Masalah
 
-Berdasarkan pengalaman sebagai bagian dari tim futsal dan sepak bola, proses pencatatan yang dilakukan secara manual sering kali menyulitkan pengurus dalam mengelola data dan melakukan evaluasi kehadiran pemain. Oleh karena itu, dikembangkan sebuah program bernama **SIFUTSAL** yang bertujuan membantu pengelolaan data pemain dan pencatatan kehadiran secara lebih terstruktur.
+Pada kegiatan futsal rutin, pencatatan pemain dan kehadiran sering dilakukan secara manual melalui catatan ataupun pesan grup. Seiring bertambahnya jumlah pemain dan sesi permainan, data menjadi semakin sulit dikelola dan dicari kembali.
 
-Program ini ditujukan untuk membantu pengurus tim dalam menyimpan data pemain, mencatat kehadiran setiap sesi, mencari data pemain, serta menghasilkan informasi statistik yang dapat digunakan sebagai bahan evaluasi.
+Pengelola harus memeriksa satu per satu catatan untuk mengetahui siapa yang hadir pada suatu sesi maupun siapa pemain yang paling aktif. Selain memakan waktu, cara tersebut juga berpotensi menyebabkan kesalahan pencatatan dan kesulitan dalam melakukan rekapitulasi statistik kehadiran.
 
----
+### Bukti Empathize (Pemahaman Pengguna)
 
-## 2. Solusi dan Batasan
+Pengguna utama sistem adalah koordinator atau pengelola kegiatan futsal.
 
-Sebagai solusi atas permasalahan tersebut, dikembangkan program **SIFUTSAL** berbasis terminal menggunakan bahasa pemrograman C.
+Berdasarkan kondisi yang diamati, pengelola biasanya mengalami beberapa kesulitan:
 
-Program menyediakan beberapa fitur utama, yaitu:
+- Harus mencatat data pemain dan kehadiran secara berulang.
+- Sulit mengetahui riwayat kehadiran pemain ketika jumlah sesi terus bertambah.
+- Membutuhkan waktu lama untuk mencari data pemain tertentu.
+- Sulit menentukan pemain yang paling aktif hadir tanpa menghitung secara manual.
 
+Dari permasalahan tersebut dapat disimpulkan bahwa pengguna membutuhkan sistem sederhana yang mampu menyimpan data pemain, mencatat kehadiran, melakukan pencarian data, serta menghasilkan statistik secara otomatis.
+
+## Solusi dan Batasan
+
+Solusi yang dibuat adalah aplikasi terminal berbasis bahasa C bernama **SiFutsal** yang menyediakan fitur:
+
+- Menampilkan data seluruh pemain.
 - Menambahkan data pemain.
-- Menampilkan seluruh data pemain.
-- Menambahkan sesi latihan atau kegiatan.
-- Menampilkan seluruh data sesi.
-- Menampilkan statistik kehadiran tim.
+- Menampilkan data seluruh sesi futsal.
+- Menambahkan sesi futsal beserta kehadiran pemain.
 - Mencari pemain berdasarkan nama.
+- Menampilkan statistik dan peringkat kehadiran pemain.
+- Menyimpan data menggunakan file eksternal.
 
-Untuk menjaga kesederhanaan implementasi, program memiliki beberapa batasan sebagai berikut:
+### Batasan Program
 
-- Kapasitas maksimum **100 pemain**.
-- Kapasitas maksimum **100 sesi**.
-- Status kehadiran hanya terdiri dari **Hadir (1)** dan **Tidak Hadir (0)**.
-- Penyimpanan data menggunakan file teks (`TXT`).
-- Program belum menyediakan fitur edit data.
-- Program belum menyediakan fitur hapus data.
+- Program berjalan pada terminal.
+- Maksimum 100 pemain.
+- Maksimum 100 sesi futsal.
+- Data pemain terdiri atas nama, posisi, dan nomor punggung.
+- Data sesi terdiri atas tanggal, keterangan, dan kehadiran pemain.
+- Kehadiran hanya memiliki dua nilai, yaitu hadir (1) dan tidak hadir (0).
+- Program tidak menyediakan fitur edit dan hapus data.
+- Program tidak menyediakan sistem login pengguna.
 
----
+## Algoritma Program
 
-## 3. Implementasi Struktur Data
+Alur utama program adalah sebagai berikut:
 
-Program menggunakan dua struktur data utama, yaitu `struct Pemain` dan `struct Sesi`.
+1. Program membaca data pemain dari file `dataPemain.txt`.
+2. Program membaca data sesi dari file `dataSesi.txt`.
+3. Menu utama ditampilkan kepada pengguna.
+4. Pengguna memilih fitur yang ingin dijalankan.
+5. Program menjalankan fungsi sesuai pilihan menu.
+6. Jika ada penambahan data, data disimpan ke file eksternal.
+7. Program terus berjalan hingga pengguna memilih keluar.
 
-### Struktur `Pemain`
+## Rancangan Data
 
-Struktur ini digunakan untuk menyimpan informasi setiap pemain, meliputi:
+Program menggunakan dua struktur data utama.
 
-- Nama pemain
-- Posisi pemain
-- Nomor punggung
+### Struct Pemain
 
 ```c
 struct Pemain{
@@ -54,14 +70,13 @@ struct Pemain{
 };
 ```
 
-### Struktur `Sesi`
+Digunakan untuk menyimpan:
 
-Struktur ini digunakan untuk menyimpan informasi setiap sesi latihan atau kegiatan, meliputi:
+- Nama pemain
+- Posisi pemain
+- Nomor punggung
 
-- Tanggal sesi
-- Keterangan sesi
-- Data kehadiran pemain
-- Jumlah pemain yang tercatat pada sesi
+### Struct Sesi
 
 ```c
 struct Sesi{
@@ -72,190 +87,58 @@ struct Sesi{
 };
 ```
 
-Data pemain dan sesi disimpan menggunakan array global sehingga dapat diakses oleh seluruh fungsi yang membutuhkan.
+Digunakan untuk menyimpan:
 
-```c
-struct Pemain pemain[100];
-struct Sesi sesi[100];
-```
+- Tanggal sesi
+- Keterangan sesi
+- Data kehadiran pemain
+- Jumlah pemain pada sesi
 
----
-
-## 4. Pembagian Fungsi
-
-Program dibagi ke dalam beberapa kelompok fungsi agar setiap bagian memiliki tanggung jawab yang jelas dan mudah dipelajari.
-
-### A. Fungsi Pengelolaan Data
-
-Fungsi pada kelompok ini bertugas membaca dan menambahkan data yang tersimpan pada file.
+## Pembagian Fungsi
 
 | Fungsi | Kegunaan |
 |----------|----------|
-| `bukaDataPemain()` | Membaca data pemain dari file `dataPemain.txt`. |
-| `bukaDataSesi()` | Membaca data sesi dari file `dataSesi.txt`. |
-| `tambahPemain()` | Menambahkan data pemain baru dan menyimpannya ke file. |
-| `tambahSesi()` | Menambahkan data sesi beserta kehadiran pemain dan menyimpannya ke file. |
+| `bukaDataPemain()` | Membaca data pemain dari file |
+| `bukaDataSesi()` | Membaca data sesi dari file |
+| `lihatSemuaPemain()` | Menampilkan seluruh data pemain |
+| `lihatSemuaSesi()` | Menampilkan seluruh data sesi |
+| `tambahPemain()` | Menambahkan pemain baru |
+| `tambahSesi()` | Menambahkan sesi baru dan kehadiran pemain |
+| `statistikTim()` | Menghitung statistik dan peringkat kehadiran |
+| `cariPemain()` | Mencari pemain berdasarkan nama |
+| `inputAngka()` | Validasi input angka |
+| `inputTeks()` | Validasi input teks |
+| `tampilanHome()` | Menampilkan menu utama |
+| `main()` | Mengendalikan alur program |
 
-### B. Fungsi Penampilan Data
+## Pemilihan Algoritma Searching
 
-Fungsi pada kelompok ini bertugas menampilkan data kepada pengguna.
+Fitur pencarian pemain terdapat pada fungsi `cariPemain()`.
 
-| Fungsi | Kegunaan |
-|----------|----------|
-| `lihatSemuaPemain()` | Menampilkan seluruh data pemain. |
-| `lihatSemuaSesi()` | Menampilkan seluruh data sesi dan kehadiran pemain. |
-| `tampilanHome()` | Menampilkan menu utama program. |
+Program menggunakan pencarian secara **substring matching** dengan membandingkan kata kunci terhadap setiap posisi karakter pada nama pemain. Sebelum dilakukan pencocokan, huruf kapital diubah menjadi huruf kecil sehingga proses pencarian bersifat **case-insensitive**.
 
-### C. Fungsi Pengolahan Data
+Sebagai contoh, pemain bernama **Muhamad Andika** masih dapat ditemukan ketika pengguna memasukkan kata kunci:
 
-Fungsi pada kelompok ini bertugas mengolah data yang telah tersimpan.
+- andika
+- dika
+- ndi
 
-| Fungsi | Kegunaan |
-|----------|----------|
-| `statistikTim()` | Menghitung statistik kehadiran tim dan peringkat pemain. |
-| `cariPemain()` | Mencari pemain berdasarkan nama menggunakan metode pencarian berurutan. |
+Algoritma ini dipilih karena mudah diimplementasikan, tidak memerlukan struktur data tambahan, dan sudah cukup efisien untuk jumlah data maksimum 100 pemain.
 
-### D. Fungsi Validasi Input
+## Pemilihan Algoritma Sorting
 
-Fungsi pada kelompok ini bertugas memvalidasi data yang dimasukkan pengguna.
+Fitur statistik menggunakan **Bubble Sort** untuk mengurutkan pemain berdasarkan persentase kehadiran dari nilai tertinggi ke terendah.
 
-| Fungsi | Kegunaan |
-|----------|----------|
-| `inputAngka()` | Memastikan input berupa angka dan berada dalam rentang tertentu. |
-| `inputTeks()` | Menerima dan membersihkan input teks dari karakter newline. |
+Proses pengurutan dilakukan terhadap array indeks yang mereferensikan data pemain sehingga data asli tidak perlu dipindahkan.
 
-Pembagian fungsi tersebut membuat program lebih terstruktur, mudah dibaca, dan memudahkan proses pengembangan maupun pemeliharaan di masa mendatang.
+Bubble Sort dipilih karena:
 
----
+- Sederhana dan mudah dipahami.
+- Mudah diimplementasikan menggunakan konsep dasar bahasa C.
+- Kinerja masih memadai untuk jumlah data yang relatif kecil.
 
-## 5. Pengolahan Statistik
+## Kesimpulan
 
-Program menghitung statistik kehadiran berdasarkan data yang tersimpan pada setiap sesi. Informasi yang dihasilkan meliputi:
+SiFutsal berhasil menyediakan solusi sederhana untuk membantu pengelolaan kegiatan futsal. Program mampu menyimpan data pemain, mencatat kehadiran, mencari data pemain, serta menampilkan statistik dan peringkat kehadiran secara otomatis.
 
-- Total pemain terdaftar.
-- Total sesi yang telah dicatat.
-- Total kehadiran seluruh pemain.
-- Total ketidakhadiran seluruh pemain.
-- Persentase kehadiran tim.
-- Persentase kehadiran masing-masing pemain.
-- Peringkat pemain berdasarkan tingkat kehadiran.
-
-### Persentase Kehadiran Tim
-
-Persentase kehadiran tim dihitung dengan membandingkan jumlah seluruh kehadiran terhadap seluruh kesempatan kehadiran yang tersedia.
-
-```text
-Persentase Kehadiran Tim
-
-                 Total Kehadiran
-P_tim = ---------------------------------- × 100%
-         Total Kehadiran + Ketidakhadiran
-```
-
-### Persentase Kehadiran Pemain
-
-Persentase kehadiran pemain dihitung dengan membandingkan jumlah kehadiran pemain terhadap jumlah seluruh sesi yang tercatat.
-
-```text
-Persentase Kehadiran Pemain
-
-            Jumlah Kehadiran Pemain
-P_pemain = ------------------------ × 100%
-              Jumlah Seluruh Sesi
-```
-
-### Peringkat Kehadiran Pemain
-
-Setelah persentase kehadiran setiap pemain dihitung, program menyusun peringkat pemain berdasarkan persentase kehadiran tertinggi. Proses tersebut dilakukan untuk membantu pengelola tim mengidentifikasi pemain yang paling aktif mengikuti kegiatan tim.
-
----
-
-## 6. Pemilihan Algoritma Sorting
-
-Program menggunakan algoritma **Bubble Sort** untuk mengurutkan pemain berdasarkan persentase kehadiran.
-
-Algoritma ini dipilih karena:
-
-- Mudah diimplementasikan.
-- Mudah dipahami.
-- Cocok untuk jumlah data yang relatif kecil.
-- Tidak memerlukan struktur data tambahan yang kompleks.
-
-Proses pengurutan dilakukan dengan membandingkan dua persentase kehadiran yang berdekatan. Jika nilai pemain pertama lebih kecil daripada pemain kedua, maka posisi keduanya ditukar.
-
-Pengurutan dilakukan secara **menurun (descending)** sehingga pemain dengan tingkat kehadiran tertinggi berada pada posisi teratas.
-
----
-
-## 7. Pemilihan Algoritma Searching
-
-Program menggunakan metode **Sequential Search (Linear Search)** untuk mencari pemain berdasarkan nama.
-
-Algoritma ini dipilih karena:
-
-- Tidak memerlukan data terurut.
-- Mendukung pencarian berdasarkan sebagian nama (*substring matching*).
-- Mudah diimplementasikan.
-- Sesuai dengan jumlah data yang relatif kecil.
-
-Pencarian dilakukan tanpa membedakan huruf besar dan huruf kecil (*case-insensitive*).
-
-### Contoh
-
-```text
-Input  : mo
-Output : Moses
-```
-
-Algoritma akan memeriksa setiap nama pemain serta membandingkannya dengan kata kunci yang dimasukkan pengguna.
-
-## 8. Pengujian
-
-Pengujian dilakukan untuk memastikan seluruh fitur program berjalan sesuai dengan kebutuhan.
-
-Skenario pengujian meliputi:
-
-- Penambahan data pemain.
-- Penambahan data sesi.
-- Penampilan data pemain.
-- Penampilan data sesi.
-- Perhitungan statistik.
-- Pengurutan data pemain.
-- Pencarian pemain.
-- Validasi input pengguna.
-
-Seluruh hasil pengujian beserta detail skenario dicatat pada file `pengujian.md`.
-
----
-
-## 9. Keterbatasan
-
-Program masih memiliki beberapa keterbatasan yang dapat menjadi bahan pengembangan pada versi berikutnya.
-
-1. Belum menyediakan fitur edit data.
-2. Belum menyediakan fitur hapus data.
-3. Pencarian hanya dapat dilakukan berdasarkan nama pemain.
-4. Data kehadiran bergantung pada urutan pemain di dalam file.
-5. Persentase kehadiran pemain menggunakan jumlah seluruh sesi sebagai pembagi sehingga belum memperhitungkan sesi yang berlangsung sebelum pemain terdaftar.
-6. Validasi input teks belum mencakup seluruh kemungkinan data yang tidak sesuai.
-7. Program masih menggunakan file teks dan belum menggunakan sistem basis data.
-
----
-
-## 10. Kesimpulan
-
-SIFUTSAL berhasil dikembangkan sebagai aplikasi pengelolaan data tim futsal berbasis terminal menggunakan bahasa pemrograman C.
-
-Program mengintegrasikan berbagai konsep dasar pemrograman, antara lain:
-
-- Fungsi (*function*)
-- Array
-- Struktur data (*struct*)
-- File handling
-- Searching
-- Sorting
-- Pengolahan statistik
-
-Melalui fitur pengelolaan pemain, pencatatan sesi, pencarian data, dan statistik kehadiran, program mampu membantu pengurus tim dalam melakukan pencatatan data secara lebih terstruktur dan efisien.
-
-Dengan pengembangan lebih lanjut, SIFUTSAL berpotensi menjadi sistem pengelolaan tim yang lebih lengkap melalui penambahan fitur edit data, hapus data, serta integrasi dengan basis data.
+Pemanfaatan file eksternal memungkinkan data tetap tersedia meskipun program ditutup, sehingga proses pengelolaan menjadi lebih terstruktur dan efisien dibandingkan pencatatan manual.

@@ -24,7 +24,7 @@ void inputTeks(char teks[], int ukuran, char pesan[]);
 
 void bukaDataPemain(){
     FILE *file = fopen("../data/dataPemain.txt", "r");
-    char baris[120];
+    char baris[512];
     int i, j, k, nomor;
 
     jumlahPemain = 0;
@@ -81,7 +81,7 @@ void bukaDataPemain(){
 
 void bukaDataSesi(){
     FILE *file = fopen("../data/dataSesi.txt", "r");
-    char baris[120];
+    char baris[512];
     int i, j, k;
 
     jumlahSesi = 0;
@@ -136,6 +136,18 @@ void bukaDataSesi(){
     fclose(file);
 }
 
+void karakterTerlarang(char teks[])
+{
+    int i = 0;
+
+    while(teks[i] != '\0'){
+        if(teks[i] == '|'){
+            teks[i] = '-';
+        }
+        i++;
+    }
+}
+
 void lihatSemuaPemain(){
     int i;
 
@@ -181,7 +193,9 @@ void tambahPemain(){
     printf("========================================\n");
 
     inputTeks(pemain[jumlahPemain].nama, 50, "Nama pemain    : ");
+    karakterTerlarang(pemain[jumlahPemain].nama);
     inputTeks(pemain[jumlahPemain].posisi, 8, "Posisi pemain  : ");
+    karakterTerlarang(pemain[jumlahPemain].posisi);
 
     nomor = inputAngka(1, 99, "Nomor punggung : ");
 
@@ -532,11 +546,17 @@ int inputAngka(int angkaMinimum, int angkaMaksimum, char pesan[]){
     }while(1);
 }
 
-void inputTeks(char teks[], int ukuran, char pesan[]){
+void inputTeks(char teks[], int ukuran, char pesan[])
+{
     int i;
+    int c;
 
     printf("%s", pesan);
-    fgets(teks, ukuran, stdin);
+
+    if(fgets(teks, ukuran, stdin) == NULL){
+        teks[0] = '\0';
+        return;
+    }
 
     i = 0;
 
@@ -546,8 +566,11 @@ void inputTeks(char teks[], int ukuran, char pesan[]){
 
     if(teks[i] == '\n'){
         teks[i] = '\0';
-    }else{
-        while((getchar()) != '\n');
+    }
+    else{
+        while((c = getchar()) != '\n' && c != EOF);
+
+        printf("Input terlalu panjang, sebagian dipotong.\n");
     }
 }
 
