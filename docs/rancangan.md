@@ -197,27 +197,42 @@ Angka `1` berarti hadir dan angka `0` berarti tidak hadir. Urutan nilai kehadira
 
 ```mermaid
 flowchart TD
-    A([Mulai]) --> B[Buka data pemain]
-    B --> C[Buka data sesi]
-    C --> D[Tampilkan menu utama]
-    D --> E[Input pilihan menu]
-    E --> F{Pilihan menu}
+    A([Mulai]) --> B[Memanggil fungsi bukaDataPemain]
+    B --> C[Memanggil fungsi bukaDataSesi]
+    C --> D[Memanggil fungsi tampilanHome]
 
-    F -->|1| G[Lihat semua pemain]
-    F -->|2| H[Lihat semua sesi]
-    F -->|3| I[Tambah pemain]
-    F -->|4| J[Tambah sesi]
-    F -->|5| K[Statistik tim]
-    F -->|6| L[Cari pemain]
-    F -->|0| M([Selesai])
+    D --> F{Apakah pilihan = 1?}
 
-    G --> D
-    H --> D
-    I --> D
-    J --> D
-    K --> D
-    L --> D
-```
+    F -->|Ya| G[Memanggil fungsi lihatSemuaPemain]
+    F -->|Tidak| H{Apakah pilihan = 2?}
+
+    H -->|Ya| I[Memanggil fungsi lihatSemuaSesi]
+    H -->|Tidak| J{Apakah pilihan = 3?}
+
+    J -->|Ya| K[Memanggil fungsi tambahPemain]
+    J -->|Tidak| L{Apakah pilihan = 4?}
+
+    L -->|Ya| M[Memanggil fungsi tambahSesi]
+    L -->|Tidak| N{Apakah pilihan = 5?}
+
+    N -->|Ya| O[Memanggil fungsi statistikTim]
+    N -->|Tidak| P{Apakah pilihan = 6?}
+
+    P -->|Ya| Q[Memanggil fungsi cariPemain]
+    P -->|Tidak| R{Apakah pilihan = 0?}
+
+    R -->|Ya| S([Selesai])
+    R -->|Tidak| D
+
+    G --> T{Apakah pilihan = 0?}
+    I --> T
+    K --> T
+    M --> T
+    O --> T
+    Q --> T
+
+    T -->|Ya| S
+    T -->|Tidak| D
 
 TAMPILAN ESTETIK MENYUSUL
 
