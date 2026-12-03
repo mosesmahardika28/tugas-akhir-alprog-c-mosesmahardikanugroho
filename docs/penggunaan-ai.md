@@ -58,19 +58,19 @@ Beberapa saran perbaikan yang sesuai dengan kebutuhan program.
 **Cara memeriksa hasil:**
 Melakukan pengujian ulang setelah perbaikan diterapkan.
 
-### 3. Revisi Dokumentasi
+### 2. Evaluasi dan Pengembangan Fitur Searching
 
 **Prompt:**
-"Tolong periksa dokumentasi saya dan sesuaikan dengan ketentuan tugas."
+"Saya sudah membuat fitur pencarian pemain, tetapi pencarian hanya berhasil jika kata kunci berada di awal nama. Bagaimana agar pencarian juga dapat menemukan kata yang berada di tengah atau pada kata kedua dari nama pemain?"
 
 **Ringkasan keluaran AI:**
-AI membantu memperbaiki struktur kalimat dan kerapian penyampaian informasi.
+AI menjelaskan cara melakukan pencarian substring dengan memeriksa setiap posisi karakter pada nama pemain dan membandingkannya dengan kata kunci yang dimasukkan pengguna.
 
 **Bagian yang diterima:**
-Perbaikan penulisan yang membuat dokumentasi lebih jelas dan mudah dipahami.
+Logika pencarian dikembangkan sehingga kata kunci tidak harus berada di awal nama. Pencarian dapat menemukan kata yang berada di tengah atau pada kata kedua dari nama pemain.
 
 **Cara memeriksa hasil:**
-Membandingkan hasil revisi dengan ketentuan tugas dan melakukan penyesuaian apabila diperlukan.
+Melakukan pengujian dengan berbagai variasi nama dan kata kunci. Contohnya, kata kunci "dIkA" dapat menemukan nama "Moses Mahardika" karena urutan karakter tersebut terdapat pada bagian kata "Mahardika".
 
 ## Sumber Belajar Lain
 
