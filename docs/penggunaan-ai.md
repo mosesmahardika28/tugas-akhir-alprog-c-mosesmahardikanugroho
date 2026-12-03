@@ -1,6 +1,6 @@
 # Penggunaan AI
 
-Saya menggunakan AI dalam tugas ini sebagai alat bantu belajar dan evaluasi selama proses pengembangan program.
+Saya menggunakan AI dalam tugas ini sebagai alat bantu belajar dan evaluasi selama proses pengembangan program serta membantu sebagian besar dalam penulisan docs.
 
 Bantuan yang saya peroleh adalah:
 
