@@ -2,45 +2,57 @@
 
 ## Flowchart Program
 
+
 ```mermaid
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'background': '#1e1e1e',
+    'primaryColor': '#263b5a',
+    'primaryTextColor': '#ffffff',
+    'primaryBorderColor': '#60a5fa',
+    'lineColor': '#a1a1aa',
+    'secondaryColor': '#244b3b',
+    'secondaryTextColor': '#ffffff',
+    'secondaryBorderColor': '#4ade80',
+    'tertiaryColor': '#513d70',
+    'tertiaryTextColor': '#ffffff',
+    'tertiaryBorderColor': '#c084fc',
+    'fontFamily': 'Arial'
+  }
+}}%%
+
 flowchart TD
-    A([Mulai]) --> B[Memanggil fungsi bukaDataPemain]
-    B --> C[Memanggil fungsi bukaDataSesi]
-    C --> D[Memanggil fungsi tampilanHome]
-    D --> E[Memanggil fungsi inputAngka untuk memasukkan pilihan menu 0-6]
+    A([Mulai]) --> B[Buka Data Pemain]
+    B --> C[Buka Data Sesi]
+    C --> D[Tampilkan Menu]
+    D --> E[Input Pilihan]
+    E --> F{Switch Pilihan}
 
-    E --> F{Apakah pilihan = 1?}
+    F -->|1| G[Lihat Semua Pemain]
+    F -->|2| H[Lihat Semua Sesi]
+    F -->|3| I[Tambah Pemain]
+    F -->|4| J[Tambah Sesi]
+    F -->|5| K[Statistik Tim]
+    F -->|6| L[Cari Pemain]
+    F -->|0| M([Selesai])
 
-    F -->|Ya| G[Memanggil fungsi lihatSemuaPemain]
-    F -->|Tidak| H{Apakah pilihan = 2?}
+    G --> D
+    H --> D
+    I --> D
+    J --> D
+    K --> D
+    L --> D
 
-    H -->|Ya| I[Memanggil fungsi lihatSemuaSesi]
-    H -->|Tidak| J{Apakah pilihan = 3?}
+    classDef awalAkhir fill:#244b3b,stroke:#4ade80,color:#ffffff,stroke-width:2px
+    classDef proses fill:#263b5a,stroke:#60a5fa,color:#ffffff,stroke-width:2px
+    classDef keputusan fill:#513d70,stroke:#c084fc,color:#ffffff,stroke-width:2px
+    classDef menu fill:#69451f,stroke:#fbbf24,color:#ffffff,stroke-width:2px
 
-    J -->|Ya| K[Memanggil fungsi tambahPemain]
-    J -->|Tidak| L{Apakah pilihan = 4?}
-
-    L -->|Ya| M[Memanggil fungsi tambahSesi]
-    L -->|Tidak| N{Apakah pilihan = 5?}
-
-    N -->|Ya| O[Memanggil fungsi statistikTim]
-    N -->|Tidak| P{Apakah pilihan = 6?}
-
-    P -->|Ya| Q[Memanggil fungsi cariPemain]
-    P -->|Tidak| R{Apakah pilihan = 0?}
-
-    R -->|Ya| S([Selesai])
-    R -->|Tidak| D
-
-    G --> T{Apakah pilihan = 0?}
-    I --> T
-    K --> T
-    M --> T
-    O --> T
-    Q --> T
-
-    T -->|Ya| S
-    T -->|Tidak| D
+    class A,M awalAkhir
+    class B,C,G,H,I,J,K,L proses
+    class F keputusan
+    class D,E menu
 ```
 
 ---
@@ -161,11 +173,11 @@ Tahap pengembangan program dilakukan secara bertahap sebagai berikut:
 
 1. Membuat struktur data pemain dan sesi menggunakan struct.
 2. Membuat menu utama dan navigasi program.
-3. 10. Menambahkan validasi input angka.
+3. Menambahkan validasi input angka.
 4. Mengimplementasikan penyimpanan dan pembacaan data menggunakan file eksternal.
 5. Mengimplementasikan fitur tambah dan lihat data pemain.
 6. Mengimplementasikan fitur tambah dan lihat sesi futsal.
-7. 10. Menambahkan validasi input teks.
+7. Menambahkan validasi input teks.
 8. Mengimplementasikan pencatatan kehadiran pemain pada setiap sesi.
 9. Mengimplementasikan statistik kehadiran dan peringkat pemain.
 10. Mengimplementasikan fitur pencarian pemain berdasarkan nama.
