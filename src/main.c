@@ -53,14 +53,13 @@ void bukaDataPemain(){
         pemain[jumlahPemain].nama[j] = '\0';
         i++;
 
-        while(baris[i] != '\0' &&
-            baris[i] != '\n' &&
-            k < jumlahPemain){
-            if(baris[i] == '0' || baris[i] == '1'){
-                sesi[jumlahSesi].kehadiran[k] = baris[i] - '0';
-                k++;
-            }
+        k = 0;
 
+        while(baris[i] != '|' &&
+            baris[i] != '\0' &&
+            baris[i] != '\n'){
+            pemain[jumlahPemain].posisi[k] = baris[i];
+            k++;
             i++;
         }
 
