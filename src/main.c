@@ -7,7 +7,7 @@ struct Pemain{
 };
 
 struct Sesi{
-    char tanggal[11];
+    char tanggal[20];
     char keterangan[100];
     int kehadiran[100];
     int jumlahPemain;
@@ -293,7 +293,7 @@ void tambahSesi(){
     printf("               TAMBAH SESI              \n");
     printf("========================================\n");
 
-    inputTeks(sesi[jumlahSesi].tanggal, 11, "Tanggal sesi   : ");
+    inputTeks(sesi[jumlahSesi].tanggal, 20, "Tanggal sesi   : ");
     inputTeks(sesi[jumlahSesi].keterangan, 100, "Keterangan     : ");
 
     printf("\n");
@@ -382,16 +382,28 @@ void statistikTim(){
 
     for(i = 0; i < jumlahPemain - 1; i++){
         for(j = 0; j < jumlahPemain - i - 1; j++){
-            if(persentase[indeks[j]] <
-               persentase[indeks[j + 1]]){
+
+            if(totalHadir[indeks[j]] <
+            totalHadir[indeks[j + 1]]){
 
                 sementara = indeks[j];
-                
                 indeks[j] = indeks[j + 1];
                 indeks[j + 1] = sementara;
             }
+            else if(totalHadir[indeks[j]] ==
+                    totalHadir[indeks[j + 1]]){
+
+                if(persentase[indeks[j]] <
+                persentase[indeks[j + 1]]){
+
+                    sementara = indeks[j];
+                    indeks[j] = indeks[j + 1];
+                    indeks[j + 1] = sementara;
+                }
+            }
         }
     }
+
 
     printf("\n");
     printf("=========================================================\n");
@@ -404,14 +416,14 @@ void statistikTim(){
     printf("Total Ketidakhadiran  : %d\n", totalKetidakhadiran);
     printf("Persentase Kehadiran  : %.2f%%\n", persentaseKehadiran);
 
-    printf("==============================================================\n");
+    printf("=========================================================\n");
     printf("              PERINGKAT KEHADIRAN PEMAIN                 \n");
-    printf("==============================================================\n");
+    printf("=========================================================\n");
 
     printf("%-5s %-25s %-12s %-15s\n",
            "No.", "Nama", "Kehadiran", "Persentase");
 
-    printf("---------------------------------------------------------------\n");
+    printf("---------------------------------------------------------\n");
 
     for(i = 0; i < jumlahPemain; i++){
         j = indeks[i];
@@ -423,7 +435,7 @@ void statistikTim(){
                persentase[j]);
     }
 
-    printf("==============================================================\n\n");
+    printf("=========================================================\n\n");
 }
 
 void cariPemain(){

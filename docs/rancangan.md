@@ -147,7 +147,7 @@ Menambahkan sesi baru dan mencatat kehadiran setiap pemain.
 
 ### `statistikTim()`
 
-Menghitung jumlah kehadiran tiap pemain, menghitung persentase kehadiran, lalu mengurutkannya menjadi peringkat kehadiran.
+Menghitung jumlah kehadiran tiap pemain, menghitung persentase kehadiran, lalu mengurutkannya dari jumlah kehadiran terbanyak, disusul dengan persentase tertinggi menjadi peringkat kehadiran.
 
 ### `cariPemain()`
 

@@ -87,7 +87,7 @@ struct Sesi{
 
 ## Rencana Sorting
 
-Program menggunakan proses sorting pada fitur statistik tim untuk menampilkan peringkat pemain berdasarkan persentase kehadiran. Pengurutan dilakukan dari persentase kehadiran tertinggi ke terendah menggunakan algoritma Bubble Sort terhadap indeks data pemain.
+Program menggunakan proses sorting pada fitur statistik tim untuk menampilkan peringkat pemain berdasarkan jumlah kehadiran tertinggi, disusul persentase kehadiran. Pengurutan dilakukan dari persentase kehadiran tertinggi ke terendah menggunakan algoritma Bubble Sort terhadap indeks data pemain.
 
 ## Rencana Searching
 

@@ -53,11 +53,11 @@ Menambahkan sesi futsal baru beserta informasi terkait.
 ### 5. Catat Kehadiran
 Mencatat kehadiran pemain pada suatu sesi futsal.
 
-### 6. Cari Pemain
+### 6. Cari Pemain (Searching)
 Mencari pemain berdasarkan nama tanpa harus mengetik nama secara lengkap.
 
-### 7. Statistik Kehadiran
-Menampilkan informasi jumlah dan persentase kehadiran pemain.
+### 7. Statistik Kehadiran (Sorting)
+Menampilkan informasi jumlah dan persentase kehadiran pemain serta urutan pemain dengan kehadiran terbanyak, disusul persentase kehadiran tertinggi.
 
 ### 8. Penyimpanan Data
 Data dapat disimpan dan dibaca kembali menggunakan file eksternal sehingga tidak hilang ketika program ditutup.
