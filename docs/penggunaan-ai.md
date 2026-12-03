@@ -58,7 +58,7 @@ Beberapa saran perbaikan yang sesuai dengan kebutuhan program.
 **Cara memeriksa hasil:**
 Melakukan pengujian ulang setelah perbaikan diterapkan.
 
-### 2. Evaluasi dan Pengembangan Fitur Searching
+### 3. Evaluasi dan Pengembangan Fitur Searching
 
 **Prompt:**
 "Saya sudah membuat fitur pencarian pemain, tetapi pencarian hanya berhasil jika kata kunci berada di awal nama. Bagaimana agar pencarian juga dapat menemukan kata yang berada di tengah atau pada kata kedua dari nama pemain?"
