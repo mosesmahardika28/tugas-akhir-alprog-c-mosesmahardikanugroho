@@ -195,40 +195,28 @@ Angka `1` berarti hadir dan angka `0` berarti tidak hadir. Urutan nilai kehadira
 
 ## 10. Alur Program
 
-```text
-Mulai
-  |
-  v
-Baca Data Pemain
-  |
-  v
-Baca Data Sesi
-  |
-  v
-Tampilkan Menu Utama
-  |
-  v
-Input Pilihan
-  |
-  v
-Pilih Fitur
-  |
-  +--> Lihat Pemain
-  |
-  +--> Lihat Sesi
-  |
-  +--> Tambah Pemain
-  |
-  +--> Tambah Sesi
-  |
-  +--> Statistik Tim
-  |
-  +--> Cari Pemain
-  |
-  +--> Keluar
-          |
-          v
-       Selesai
+```mermaid
+flowchart TD
+    A([Mulai]) --> B[Buka data pemain]
+    B --> C[Buka data sesi]
+    C --> D[Tampilkan menu utama]
+    D --> E[Input pilihan menu]
+    E --> F{Pilihan menu}
+
+    F -->|1| G[Lihat semua pemain]
+    F -->|2| H[Lihat semua sesi]
+    F -->|3| I[Tambah pemain]
+    F -->|4| J[Tambah sesi]
+    F -->|5| K[Statistik tim]
+    F -->|6| L[Cari pemain]
+    F -->|0| M([Selesai])
+
+    G --> D
+    H --> D
+    I --> D
+    J --> D
+    K --> D
+    L --> D
 ```
 
 TAMPILAN ESTETIK MENYUSUL
