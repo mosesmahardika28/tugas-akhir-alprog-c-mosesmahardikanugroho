@@ -200,8 +200,9 @@ flowchart TD
     A([Mulai]) --> B[Memanggil fungsi bukaDataPemain]
     B --> C[Memanggil fungsi bukaDataSesi]
     C --> D[Memanggil fungsi tampilanHome]
+    D --> E[Memanggil fungsi inputAngka untuk memasukkan pilihan menu 0-6]
 
-    D --> F{Apakah pilihan = 1?}
+    E --> F{Apakah pilihan = 1?}
 
     F -->|Ya| G[Memanggil fungsi lihatSemuaPemain]
     F -->|Tidak| H{Apakah pilihan = 2?}
@@ -233,6 +234,7 @@ flowchart TD
 
     T -->|Ya| S
     T -->|Tidak| D
+```
 
 TAMPILAN ESTETIK MENYUSUL
 
