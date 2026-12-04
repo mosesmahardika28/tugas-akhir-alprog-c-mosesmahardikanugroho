@@ -80,10 +80,12 @@ void bukaDataPemain(){
 }
 
 
+
 void bukaDataSesi(){
     FILE *file = fopen("../data/dataSesi.txt", "r");
     char baris[512];
     int i, j, k;
+    int jumlahData;
 
     jumlahSesi = 0;
 
@@ -100,51 +102,88 @@ void bukaDataSesi(){
         i = 0;
         j = 0;
         k = 0;
+        jumlahData = 0;
 
-        while(baris[i] != '|' && baris[i] != '\0' && baris[i] != '\n'){
+        // Membaca tanggal
+        while(baris[i] != '|' && baris[i] != '\0' &&
+              baris[i] != '\n' && j < 19){
+
             sesi[jumlahSesi].tanggal[j] = baris[i];
             j++;
             i++;
         }
 
         sesi[jumlahSesi].tanggal[j] = '\0';
-        i++;
 
+        if(baris[i] != '|'){
+            continue;
+        }
+
+        i++;
         j = 0;
 
-        while(baris[i] != '|' && baris[i] != '\0' && baris[i] != '\n'){
+        while(baris[i] != '|' && baris[i] != '\0' &&
+              baris[i] != '\n' && j < 99){
+
             sesi[jumlahSesi].keterangan[j] = baris[i];
             j++;
             i++;
         }
 
         sesi[jumlahSesi].keterangan[j] = '\0';
-        i++;
 
-        sesi[jumlahSesi].jumlahPemain = 0;
-
-        while(baris[i] >= '0' && baris[i] <= '9'){
-            sesi[jumlahSesi].jumlahPemain =
-                sesi[jumlahSesi].jumlahPemain * 10 + (baris[i] - '0');
-            i++;
+        if(baris[i] != '|'){
+            continue;
         }
 
         i++;
 
-        while(baris[i] != '\0' && baris[i] != '\n' && k < 100){
+        while(baris[i] >= '0' && baris[i] <= '9'){
+            jumlahData = jumlahData * 10 + (baris[i] - '0');
+            i++;
+
+            if(jumlahData > 100){
+                break;
+            }
+        }
+
+        if(jumlahData > 100 || jumlahData == 0 || baris[i] != '|'){
+            continue;
+        }
+
+        i++;
+
+        while(baris[i] != '\0' && baris[i] != '\n' && k < jumlahData){
+
             if(baris[i] == '0' || baris[i] == '1'){
                 sesi[jumlahSesi].kehadiran[k] = baris[i] - '0';
                 k++;
+            }else{
+                break;
             }
 
-            i++;
+            if(k < jumlahData && baris[i + 1] != '|'){
+                break;
+            }
+
+            if(k < jumlahData){
+                i++;
+            }
         }
+
+        // Memastikan jumlah kehadiran sesuai
+        if(k != jumlahData || (baris[i] != '\0' && baris[i] != '\n')){
+            continue;
+        }
+
+        sesi[jumlahSesi].jumlahPemain = jumlahData;
 
         jumlahSesi++;
     }
 
     fclose(file);
 }
+
 
 
 void karakterTerlarang(char teks[])
