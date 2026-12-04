@@ -216,7 +216,7 @@ void tambahPemain(){
 
     jumlahPemain++;
 
-    printf("\nPemain berhasil ditambahkan!\n\n");
+    printf("\nPemain berhasil ditambahkan\n\n");
 }
 
 void lihatSemuaSesi(){
@@ -316,9 +316,10 @@ void tambahSesi(){
         return;
     }
 
-    fprintf(file, "%s|%s",
+    fprintf(file, "%s|%s|%d",
             sesi[jumlahSesi].tanggal,
-            sesi[jumlahSesi].keterangan);
+            sesi[jumlahSesi].keterangan,
+            jumlahPemain);
 
     for(i = 0; i < jumlahPemain; i++){
         fprintf(file, "|%d", sesi[jumlahSesi].kehadiran[i]);
@@ -342,6 +343,7 @@ void statistikTim(){
     int totalKesempatan;
     float persentase[100];
     float persentaseKehadiran;
+    int kesempatan[100] = {0};
 
     for(i = 0; i < jumlahSesi; i++){
         for(j = 0; j < sesi[i].jumlahPemain; j++){
@@ -366,15 +368,20 @@ void statistikTim(){
         indeks[i] = i;
 
         for(j = 0; j < jumlahSesi; j++){
-            if(i < sesi[j].jumlahPemain &&
-               sesi[j].kehadiran[i] == 1){
-                totalHadir[i]++;
+
+            if(i < sesi[j].jumlahPemain){
+
+                kesempatan[i]++;
+
+                if(sesi[j].kehadiran[i] == 1){
+                    totalHadir[i]++;
+                }
             }
         }
 
-        if(jumlahSesi > 0){
+        if(kesempatan[i] > 0){
             persentase[i] =
-                (float)totalHadir[i] / jumlahSesi * 100;
+                (float)totalHadir[i] / kesempatan[i] * 100;
         }else{
             persentase[i] = 0;
         }

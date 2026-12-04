@@ -3,4 +3,3 @@ Fadil|Flank|12
 Bagas|Anchor|7
 Ezra|Flank|9
 Erlang|Flank|20
-Farel|Flank|9

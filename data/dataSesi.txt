@@ -1,8 +1,5 @@
-2026-11-01|Latihan Rutin|1|1|1|1|1
-2026-11-04|Latihan Taktik|1|1|0|1|1
-2026-11-08|Latihan Fisik|1|0|1|1|1
-2026-11-12|Uji Tanding|1|1|1|0|1
-2026-11-15|Latihan Strategi|1|1|1|1|0
-2026-11-19|Latihan Rutin|1|1|1|1|10
-2026/07/07|Latihan Rutin|1|1|0|0|0|1
-2026/07/07|Latihan Rutin|1|1|1|1|0|0
+2026-11-01|Latihan Rutin|5|1|1|1|1|1
+2026-11-04|Latihan Taktik|5|1|1|0|1|1
+2026-11-08|Latihan Fisik|5|1|0|1|1|1
+2026-11-12|Uji Tanding|5|1|1|1|0|1
+2026-11-15|Latihan Strategi|5|1|1|1|1|0
