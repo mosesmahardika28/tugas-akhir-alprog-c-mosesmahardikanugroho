@@ -34,7 +34,7 @@ void bukaDataPemain(){
         return;
     }
 
-    while(fgets(baris, sizeof(baris), file)){
+    while(fgets(baris, sizeof(baris), file) != NULL){
         if(jumlahPemain >= 100){
             break;
         }
@@ -79,6 +79,7 @@ void bukaDataPemain(){
     fclose(file);
 }
 
+
 void bukaDataSesi(){
     FILE *file = fopen("../data/dataSesi.txt", "r");
     char baris[512];
@@ -120,6 +121,16 @@ void bukaDataSesi(){
         sesi[jumlahSesi].keterangan[j] = '\0';
         i++;
 
+        sesi[jumlahSesi].jumlahPemain = 0;
+
+        while(baris[i] >= '0' && baris[i] <= '9'){
+            sesi[jumlahSesi].jumlahPemain =
+                sesi[jumlahSesi].jumlahPemain * 10 + (baris[i] - '0');
+            i++;
+        }
+
+        i++;
+
         while(baris[i] != '\0' && baris[i] != '\n' && k < 100){
             if(baris[i] == '0' || baris[i] == '1'){
                 sesi[jumlahSesi].kehadiran[k] = baris[i] - '0';
@@ -129,12 +140,12 @@ void bukaDataSesi(){
             i++;
         }
 
-        sesi[jumlahSesi].jumlahPemain = k;
         jumlahSesi++;
     }
 
     fclose(file);
 }
+
 
 void karakterTerlarang(char teks[])
 {
