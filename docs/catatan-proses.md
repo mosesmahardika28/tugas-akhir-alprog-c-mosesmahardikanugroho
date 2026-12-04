@@ -98,3 +98,26 @@
 - Menggunakan file `dataSesi.txt` untuk data sesi.
 - Menambahkan kembali folder `data`.
 - Merapikan struktur proyek agar sesuai dengan kebutuhan program dan ketentuan tugas.
+
+## 4 Desember 2026 | Perbaikan Stabilitas dan Penyempurnaan Fitur
+
+### Pekerjaan yang Dilakukan
+- Menambahkan penanganan kondisi ketika file data pemain atau data sesi belum tersedia.
+- Memperbaiki bug pada fitur tambah sesi.
+- Memperbaiki bug pada fitur tampil semua sesi.
+- Menyempurnakan fitur statistik tim, khususnya pada proses sorting peringkat kehadiran pemain.
+- Melakukan pengujian ulang terhadap fitur yang berhubungan dengan sesi dan statistik.
+
+### Kendala atau Keputusan
+- Program perlu tetap dapat berjalan meskipun file data belum tersedia saat pertama kali dijalankan.
+- Ditemukan beberapa kondisi pada pengelolaan sesi yang menyebabkan data tidak ditampilkan sesuai harapan.
+- Sistem peringkat kehadiran perlu dibuat lebih adil ketika terdapat pemain dengan jumlah kehadiran yang sama.
+- Validasi input teks belum membatasi format tertentu sehingga pengguna masih dapat memasukkan data yang tidak sesuai tujuan.
+
+### Perubahan yang Dibuat
+- Menambahkan penanganan file yang belum tersedia agar program tetap dapat digunakan.
+- Memperbaiki proses penambahan data sesi.
+- Memperbaiki proses penampilan data sesi.
+- Menyempurnakan algoritma sorting pada statistik kehadiran pemain agar menghasilkan peringkat yang lebih adil.
+- Melakukan perbaikan kode berdasarkan hasil pengujian.
+---
