@@ -305,7 +305,9 @@ void tambahSesi(){
     printf("========================================\n");
 
     inputTeks(sesi[jumlahSesi].tanggal, 20, "Tanggal sesi   : ");
+    karakterTerlarang(sesi[jumlahSesi].tanggal);
     inputTeks(sesi[jumlahSesi].keterangan, 100, "Keterangan     : ");
+    karakterTerlarang(sesi[jumlahSesi].keterangan);
 
     printf("\n");
     printf("----------------------------------------\n");
@@ -474,6 +476,11 @@ void cariPemain(){
 
     inputTeks(kataKunci, 50, "Masukkan nama pemain : ");
 
+    if(kataKunci[0] == '\0'){
+        printf("\nKata kunci tidak boleh kosong.\n\n");
+        return;
+    }
+
     for(i = 0; kataKunci[i] != '\0'; i++){
         if(kataKunci[i] >= 'A' && kataKunci[i] <= 'Z'){
             kataKunci[i] += 32;
@@ -544,29 +551,56 @@ void tampilanHome(){
     printf("                                \n");
 }
 
+
 int inputAngka(int angkaMinimum, int angkaMaksimum, char pesan[]){
     char input[100];
     int i, angka, valid;
+    int c;
 
     do{
         printf("%s", pesan);
-        fgets(input, sizeof(input), stdin);
+
+        if(fgets(input, sizeof(input), stdin) == NULL){
+            return angkaMinimum;
+        }
 
         i = 0;
         angka = 0;
         valid = 1;
 
         while(input[i] != '\0' && input[i] != '\n'){
-            if(input[i] < '0' || input[i] > '9'){
-                valid = 0;
-                break;
-            }
-
-            angka = angka * 10 + input[i] - '0';
             i++;
         }
 
-        if(valid == 0 || i == 0 || angka < angkaMinimum || angka > angkaMaksimum){
+        if(input[i] != '\n' && !feof(stdin)){
+            while((c = getchar()) != '\n' && c != EOF);
+            valid = 0;
+        }
+
+        if(valid == 1){
+            i = 0;
+
+            while(input[i] != '\0' && input[i] != '\n'){
+                if(input[i] < '0' || input[i] > '9'){
+                    valid = 0;
+                    break;
+                }
+
+                if(angka > (angkaMaksimum - (input[i] - '0')) / 10){
+                    valid = 0;
+                    break;
+                }
+
+                angka = angka * 10 + input[i] - '0';
+                i++;
+            }
+
+            if(i == 0){
+                valid = 0;
+            }
+        }
+
+        if(valid == 0 || angka < angkaMinimum || angka > angkaMaksimum){
             printf("Hanya menerima input berupa angka dari %d - %d.\n\n",
                    angkaMinimum, angkaMaksimum);
         }else{
@@ -575,6 +609,7 @@ int inputAngka(int angkaMinimum, int angkaMaksimum, char pesan[]){
 
     }while(1);
 }
+
 
 void inputTeks(char teks[], int ukuran, char pesan[])
 {
