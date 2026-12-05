@@ -23,7 +23,7 @@ int inputAngka(int angkaMinimum, int angkaMaksimum, char pesan[]);
 void inputTeks(char teks[], int ukuran, char pesan[]);
 
 void bukaDataPemain(){
-    FILE *file = fopen("../data/dataPemain.txt", "r");
+    FILE *file = fopen("data/dataPemain.txt", "r");
     char baris[512];
     int i, j, k, nomor;
 
@@ -82,7 +82,7 @@ void bukaDataPemain(){
 
 
 void bukaDataSesi(){
-    FILE *file = fopen("../data/dataSesi.txt", "r");
+    FILE *file = fopen("data/dataSesi.txt", "r");
     char baris[512];
     int i, j, k;
     int jumlahData;
@@ -251,7 +251,7 @@ void tambahPemain(){
 
     pemain[jumlahPemain].nomorPunggung = nomor;
 
-    file = fopen("../data/dataPemain.txt", "a");
+    file = fopen("data/dataPemain.txt", "a");
     if(file == NULL){
         printf("\nGagal membuka file data pemain.\n\n");
         return;
@@ -362,7 +362,7 @@ void tambahSesi(){
 
     sesi[jumlahSesi].jumlahPemain = jumlahPemain;
 
-    file = fopen("../data/dataSesi.txt", "a");
+    file = fopen("data/dataSesi.txt", "a");
     if(file == NULL){
         printf("\nGagal membuka file data sesi.\n\n");
         return;
