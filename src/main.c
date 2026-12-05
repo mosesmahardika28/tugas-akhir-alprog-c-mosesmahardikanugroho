@@ -7,7 +7,7 @@ struct Pemain{
 };
 
 struct Sesi{
-    char tanggal[20];
+    char tanggal[11];
     char keterangan[100];
     int kehadiran[100];
     int jumlahPemain;
@@ -106,7 +106,7 @@ void bukaDataSesi(){
 
         // Membaca tanggal
         while(baris[i] != '|' && baris[i] != '\0' &&
-              baris[i] != '\n' && j < 19){
+              baris[i] != '\n' && j < 10){
 
             sesi[jumlahSesi].tanggal[j] = baris[i];
             j++;
@@ -343,7 +343,7 @@ void tambahSesi(){
     printf("               TAMBAH SESI              \n");
     printf("========================================\n");
 
-    inputTeks(sesi[jumlahSesi].tanggal, 20, "Tanggal sesi   : ");
+    inputTeks(sesi[jumlahSesi].tanggal, 11, "Tanggal sesi   : ");
     karakterTerlarang(sesi[jumlahSesi].tanggal);
     inputTeks(sesi[jumlahSesi].keterangan, 100, "Keterangan     : ");
     karakterTerlarang(sesi[jumlahSesi].keterangan);

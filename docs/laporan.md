@@ -127,7 +127,7 @@ Algoritma ini dipilih karena mudah diimplementasikan, tidak memerlukan struktur 
 
 ## Pemilihan Algoritma Sorting
 
-Fitur statistik menggunakan **Bubble Sort** untuk mengurutkan pemain berdasarkan persentase kehadiran dari nilai tertinggi ke terendah.
+Fitur statistik menggunakan **Bubble Sort** untuk mengurutkan pemain berdasarkan jumlah kehadiran dari terbesar ke terkecil. Jika jumlah kehadiran sama, persentase kehadiran yang lebih tinggi mendapat peringkat lebih atas.
 
 Proses pengurutan dilakukan terhadap array indeks yang mereferensikan data pemain sehingga data asli tidak perlu dipindahkan.
 
