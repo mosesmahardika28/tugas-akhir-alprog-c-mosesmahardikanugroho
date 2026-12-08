@@ -81,11 +81,13 @@ void bukaDataPemain(){
 
 
 
+
 void bukaDataSesi(){
     FILE *file = fopen("data/dataSesi.txt", "r");
     char baris[512];
     int i, j, k;
     int jumlahData;
+    int valid;
 
     jumlahSesi = 0;
 
@@ -103,6 +105,7 @@ void bukaDataSesi(){
         j = 0;
         k = 0;
         jumlahData = 0;
+        valid = 1;
 
         // Membaca tanggal
         while(baris[i] != '|' && baris[i] != '\0' &&
@@ -122,6 +125,7 @@ void bukaDataSesi(){
         i++;
         j = 0;
 
+        // Membaca keterangan
         while(baris[i] != '|' && baris[i] != '\0' &&
               baris[i] != '\n' && j < 99){
 
@@ -138,6 +142,7 @@ void bukaDataSesi(){
 
         i++;
 
+        // Membaca jumlah pemain
         while(baris[i] >= '0' && baris[i] <= '9'){
             jumlahData = jumlahData * 10 + (baris[i] - '0');
             i++;
@@ -153,26 +158,32 @@ void bukaDataSesi(){
 
         i++;
 
-        while(baris[i] != '\0' && baris[i] != '\n' && k < jumlahData){
+        // Membaca data kehadiran
+        for(k = 0; k < jumlahData; k++){
 
-            if(baris[i] == '0' || baris[i] == '1'){
-                sesi[jumlahSesi].kehadiran[k] = baris[i] - '0';
-                k++;
-            }else{
+            if(baris[i] != '0' && baris[i] != '1'){
+                valid = 0;
                 break;
             }
 
-            if(k < jumlahData && baris[i + 1] != '|'){
-                break;
-            }
+            sesi[jumlahSesi].kehadiran[k] = baris[i] - '0';
+            i++;
 
-            if(k < jumlahData){
+            // Memeriksa pemisah antar kehadiran
+            if(k < jumlahData - 1){
+
+                if(baris[i] != '|'){
+                    valid = 0;
+                    break;
+                }
+
                 i++;
             }
         }
 
-        // Memastikan jumlah kehadiran sesuai
-        if(k != jumlahData || (baris[i] != '\0' && baris[i] != '\n')){
+        // Memastikan seluruh data terbaca
+        if(valid == 0 || k != jumlahData ||
+           (baris[i] != '\0' && baris[i] != '\n')){
             continue;
         }
 
@@ -183,6 +194,7 @@ void bukaDataSesi(){
 
     fclose(file);
 }
+
 
 
 
