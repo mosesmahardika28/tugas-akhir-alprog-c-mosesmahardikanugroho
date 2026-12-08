@@ -254,7 +254,7 @@ Dokumen pendukung pengembangan SiFutsal dapat diakses melalui tautan berikut:
 
 ## 10. Video Presentasi
 
-**Link video presentasi:** Belum tersedia.
+**Link video presentasi: https://youtu.be/8NW34lt7sdg?si=Aqyt0qjGuu3p8alU**
 
 ---
 
